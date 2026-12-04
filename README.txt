@@ -1,3 +1,7 @@
-BLADE SURVIVOR v3.1 — GAME LOOP HOTFIX
-Khắc phục lỗi màn hình trống trong v3.0: giữ lại select tốc độ ẩn #speed làm nguồn dữ liệu cho vòng lặp game hiện có; nút tròn x1/x2/x3 vẫn điều khiển tốc độ.
-Các lớp canvas, hình nhân vật, quái vật, phong cảnh, HUD và menu được giữ nguyên.
+BLADE SURVIVOR v3.2 — RENDER & PAUSE STABILITY
+- Đưa xử lý nút zoom/tốc độ vào đúng phạm vi JavaScript.
+- Nút tạm dừng không mở overlay toàn màn hình nữa; bấm lần nữa để tiếp tục.
+- Vòng lặp render có xử lý lỗi và fallback để không dừng hẳn khi có lỗi vẽ.
+- Gọi vẽ khung đầu tiên ngay khi bắt đầu trận.
+- Giữ nguyên canvas, ảnh nền, sprite nhân vật/quái và menu.
+Cập nhật: upload index.html cùng toàn bộ assets lên root GitHub Pages.
