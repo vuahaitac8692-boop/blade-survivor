@@ -173,9 +173,36 @@ body{font-size:13px;background:#071522}
  .side{top:112px!important;bottom:65px!important;left:6px!important;width:min(390px,calc(100vw - 12px))!important}
 }
 
+
+/* v3.0 canvas regression fix: restore layered canvas composition */
+.canvasWrap{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ overflow:hidden!important;
+ background:#102d2b!important;
+}
+.canvasWrap canvas#game{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ aspect-ratio:auto!important;
+ object-fit:fill!important;
+ z-index:1!important;
+}
+.canvasWrap .gameHud{position:absolute!important;z-index:8!important}
+.canvasWrap .overlay{position:absolute!important;inset:0!important;z-index:6!important}
+.combatControls{position:fixed!important;z-index:65!important}
+
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">⚔ BLADE SURVIVOR</div><div class="stats"><span class="pill">👤 <b id="username">Khách</b></span><span class="pill gold">🪙 <b id="gold">0</b></span><span class="pill diamond">💎 <b id="diamonds">0</b></span><span class="pill">⭐ Lv <b id="level">1</b></span></div><div><button id="logoutBtn">Đăng xuất</button></div></header>
-<div class="layout"><main class="arena"><div class="arenaHead"><b>🌲 Khu rừng Hắc Ám · Sinh tồn</b><span class="small">Quái tối đa cấp 50 · Boss rơi kim cương</span></div><div class="canvasWrap"><div class="gameHud" id="gameHud"><img class="hudPortrait" src="assets/hero_portrait.png" alt="Chân dung nhân vật"><div class="hudInfo"><div class="hudTitle"><b id="hudName">Nhân vật</b><span>Lv <b id="hudLevel">1</b></span></div><div class="hudBar"><span>HP</span><i><em id="hudHp"></em></i><b id="hudHpText">100/100</b></div><div class="hudBar xpHud"><span>EXP</span><i><em id="hudXp"></em></i><b id="hudXpText">0/100</b></div></div></div><canvas id="game" width="960" height="600"></canvas><div class="overlay" id="startOverlay"><div class="overlayCard"><h2>HÀNH TRÌNH SINH TỒN</h2><p class="muted">Sống sót, tiêu diệt quái vật, hạ boss để nhận trang bị và kim cương.</p><p>WASD / phím mũi tên để di chuyển · Tự động tấn công</p><button id="startBtn">▶ BẮT ĐẦU TRẬN</button></div></div><div class="overlay hidden" id="pauseOverlay" style="z-index:7"><div class="overlayCard"><h2>⏸ ĐÃ TẠM DỪNG</h2><p class="muted">Trận đấu đang dừng. Quái vật và thời gian sẽ không tiếp tục cho đến khi bạn chọn tiếp tục.</p><button id="resumeBtn">▶ Tiếp tục trận</button></div></div><div class="overlay hidden" id="endOverlay"><div class="overlayCard"><h2 id="endTitle">KẾT THÚC TRẬN</h2><p id="endSummary"></p><button id="claimBtn">Nhận thưởng & về căn cứ</button></div></div></div><div class="combatControls"><button id="speedCycle" class="roundControl speedControl" title="Đổi tốc độ">x1</button><button id="pauseBtn" class="roundControl" title="Tạm dừng" disabled>Ⅱ</button><button id="finishBtn" class="roundControl finishControl" title="Kết thúc trận">■</button></div></main></main>
+<div class="layout"><main class="arena"><div class="arenaHead"><b>🌲 Khu rừng Hắc Ám · Sinh tồn</b><span class="small">Quái tối đa cấp 50 · Boss rơi kim cương</span></div><div class="canvasWrap"><div class="gameHud" id="gameHud"><img class="hudPortrait" src="assets/hero_portrait.png" alt="Chân dung nhân vật"><div class="hudInfo"><div class="hudTitle"><b id="hudName">Nhân vật</b><span>Lv <b id="hudLevel">1</b></span></div><div class="hudBar"><span>HP</span><i><em id="hudHp"></em></i><b id="hudHpText">100/100</b></div><div class="hudBar xpHud"><span>EXP</span><i><em id="hudXp"></em></i><b id="hudXpText">0/100</b></div></div></div><canvas id="game" width="960" height="600"></canvas><div class="overlay" id="startOverlay"><div class="overlayCard"><h2>HÀNH TRÌNH SINH TỒN</h2><p class="muted">Sống sót, tiêu diệt quái vật, hạ boss để nhận trang bị và kim cương.</p><p>WASD / phím mũi tên để di chuyển · Tự động tấn công</p><button id="startBtn">▶ BẮT ĐẦU TRẬN</button></div></div><div class="overlay hidden" id="pauseOverlay" style="z-index:7"><div class="overlayCard"><h2>⏸ ĐÃ TẠM DỪNG</h2><p class="muted">Trận đấu đang dừng. Quái vật và thời gian sẽ không tiếp tục cho đến khi bạn chọn tiếp tục.</p><button id="resumeBtn">▶ Tiếp tục trận</button></div></div><div class="overlay hidden" id="endOverlay"><div class="overlayCard"><h2 id="endTitle">KẾT THÚC TRẬN</h2><p id="endSummary"></p><button id="claimBtn">Nhận thưởng & về căn cứ</button></div></div></div><div class="combatControls"><button id="speedCycle" class="roundControl speedControl" title="Đổi tốc độ">x1</button><button id="pauseBtn" class="roundControl" title="Tạm dừng" disabled>Ⅱ</button><button id="finishBtn" class="roundControl finishControl" title="Kết thúc trận">■</button></div></main>
 <aside class="side" id="functionPanel"><section class="panel"><div class="panelTop"><b>HỆ THỐNG NHÂN VẬT</b><button id="closeFunctionPanel" aria-label="Đóng">✕</button></div><div class="tabs" id="functionTabs"><button class="active" data-tab="gear">Trang bị</button><button data-tab="skills">Kỹ năng</button><button data-tab="bag">Túi đồ</button><button data-tab="shop">Cửa hàng</button><button data-tab="mount">Thú cưỡi</button><button data-tab="profile">Nhân vật</button><button data-tab="admin" id="adminTab" class="hidden">Quản trị</button></div><div id="tabContent" class="content"></div></section><section class="panel questPanel"><h3>📜 Nhiệm vụ sinh tồn</h3><div class="small">• Hạ quái để nhận vàng và kinh nghiệm.</div><div class="small">• Boss xuất hiện theo chu kỳ, có cơ hội rơi kim cương.</div><div class="small">• Trang bị có 5 bậc: Thường → Ưu tú → Quý hiếm → Sử thi → Thần.</div><div class="notice">Tiến trình được lưu trên trình duyệt này (localStorage).</div></section></aside><div class="gameDock"><div class="dockZoom"><button id="dockZoomOut" title="Thu nhỏ menu">A−</button><button id="dockZoomIn" title="Phóng to menu">A+</button></div><button class="dockToggle" id="dockToggle" aria-label="Ẩn menu" title="Ẩn/hiện menu chức năng">×</button><div class="dockItems open" id="dockItems"><button data-tab="gear">🛡️<span>Trang bị</span></button><button data-tab="bag">🎒<span>Túi đồ</span></button><button data-tab="skills">✨<span>Kỹ năng</span></button><button data-tab="mount">🐎<span>Thú cưỡi</span></button><button data-tab="shop">🏪<span>Cửa hàng</span></button><button data-tab="profile">👤<span>Nhân vật</span></button></div></div></div></div>
 <div class="login" id="login"><div class="loginbox"><h2 style="margin:0 0 5px;color:#ffe09a">⚔ Blade Survivor</h2><p class="small">Đăng nhập hoặc tạo tài khoản chơi thử</p><label>Tên tài khoản</label><input id="loginUser" value="player" autocomplete="username"><label>Mật khẩu</label><input id="loginPass" type="password" value="123456" autocomplete="current-password"><div class="actions"><button id="loginBtn">Đăng nhập</button><button id="registerBtn">Tạo tài khoản</button></div><p class="notice">Tài khoản admin demo: <b>admin</b> / <b>admin123</b></p></div></div><div class="toast hidden" id="toast"></div><div class="overlay hidden" id="levelChoice" style="z-index:8"><div class="overlayCard"><h2>✨ CHỌN KỸ NĂNG</h2><p class="muted">Chọn 1 trong 3 kỹ năng để nâng cấp</p><div id="skillChoices"></div></div></div>
 <script>
